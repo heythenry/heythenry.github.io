@@ -43,6 +43,17 @@ button{background:var(--acc);color:var(--bg);cursor:pointer}
 .photos .pol{margin:0 0 12px;padding:5px 5px 8px;break-inside:avoid}
 .photos img{display:block;width:100%}
 .photos .pol{position:relative}
+/* Projects: kotak turun satu per satu setiap section dibuka */
+#projects.on h2,#projects.on .box{animation:slideDown .8s cubic-bezier(.22,1,.36,1) both}
+#projects.on .box:nth-of-type(1){animation-delay:.12s}
+#projects.on .box:nth-of-type(2){animation-delay:.28s}
+@keyframes slideDown{from{opacity:0;transform:translateY(-28px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){#projects.on h2,#projects.on .box{animation:none}}
+/* Shelf: sampul naik pelan satu per satu, lalu lanjut melayang seperti biasa */
+#shelf.on h2{animation:slideDown .8s cubic-bezier(.22,1,.36,1) both}
+#shelf.on .wall img{animation:drift var(--t,8s) ease-in-out var(--d,0s) infinite,shelfIn 1s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*70ms + 120ms) both}
+@keyframes shelfIn{from{opacity:0;translate:0 36px;scale:.94;filter:blur(5px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){#shelf.on h2{animation:none}#shelf.on .wall img{animation:none}}
 </style>
 </head>
 <body>
@@ -177,8 +188,9 @@ draw(0);
 (function(){
   const w=document.getElementById('wall');if(!w)return;
   const imgs=[...w.querySelectorAll('img')];
-  imgs.forEach(i=>{
+  imgs.forEach((i,k)=>{
     i.draggable=false;
+    i.style.setProperty('--i',k);
     const r=n=>Math.random()*n;
     i.style.setProperty('--t',(7+r(5)).toFixed(1)+'s');
     i.style.setProperty('--d',(-r(8)).toFixed(1)+'s');
